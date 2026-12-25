@@ -1,0 +1,3 @@
+[files]
+# Content hashes and recorded MusicBrainz responses read as misspellings.
+extend-exclude = ["zig-pkg", ".zig-cache", "zig-out", "build.zig.zon", "tests/fixtures"]
