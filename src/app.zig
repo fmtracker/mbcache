@@ -9,9 +9,10 @@ const store = @import("store.zig");
 
 const log = std.log.scoped(.app);
 
-const threads = 128;
+/// Each takes about 260 KB from the start.
+const threads = 40;
 /// The other threads keep serving stored answers.
-const max_clients = 96;
+const max_clients = 32;
 
 pub const Server = httpz.Server(*App);
 

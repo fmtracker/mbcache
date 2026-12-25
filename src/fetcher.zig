@@ -290,8 +290,8 @@ pub const Fetcher = struct {
         const stale = f.counts.stale.swap(0, .monotonic);
         const misses = f.counts.misses.swap(0, .monotonic);
         if (hits + stale + misses + f.failures == 0) return;
-        log.info("hits {d}, expired {d}, misses {d}, failed fetches {d}, queue {d}", .{ hits, stale, misses, f.failures, f.waiting() });
-        if (f.last_failure) |err| log.warn("the last fetch that failed: {t}", .{err});
+        log.info("hits {d}, expired {d}, misses {d}, fetches without an answer {d}, queue {d}", .{ hits, stale, misses, f.failures, f.waiting() });
+        if (f.last_failure) |err| log.warn("the last fetch without an answer: {t}", .{err});
         f.failures = 0;
         f.last_failure = null;
     }

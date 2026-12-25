@@ -1,6 +1,7 @@
 //! A cache in front of the MusicBrainz web service.
 const std = @import("std");
 pub const Config = @import("config.zig").Config;
+pub const process = @import("process.zig");
 pub const store = @import("store.zig");
 pub const app = @import("app.zig");
 
