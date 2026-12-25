@@ -26,6 +26,15 @@ curl 'http://127.0.0.1:5883/ws/2/artist/8f6bd1e4-fbe1-4f50-aa9b-94c450ec0f11?inc
 | `MBCACHE_QUEUE_SIZE` | `100` | how many fetches may wait |
 | `MBCACHE_UPSTREAM_URL` | `https://musicbrainz.org` | |
 
+### In a container
+
+```sh
+docker build -t mbcache .
+docker run -d --restart unless-stopped --env-file .env mbcache
+```
+
+The image holds the program and the certificates for HTTPS. It listens on port 5883 of all its addresses, so do not publish that port to the internet. Put it on a private network with its clients instead.
+
 Several copies can share a database. One of them calls MusicBrainz, and the others only serve what is stored.
 
 ## What clients see
