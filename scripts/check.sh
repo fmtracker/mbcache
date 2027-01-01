@@ -1,5 +1,5 @@
 #!/usr/bin/env bash
-# The gate: `check` (devenv) runs this. `check fast` is the quick tier (fmt + compile);
+# The gate: `check` (devenv) runs this. `check fast` is the quick tier (format + compile);
 # plain `check` is the full gate, run once before handing work back.
 set -euo pipefail
 
@@ -15,17 +15,13 @@ case "${1:-}" in
     ;;
 esac
 
-# zig fmt also formats build.zig.zon, which only exists once `zig fetch --save` made it.
-fmt_paths=(build.zig src tests)
-[ -f build.zig.zon ] && fmt_paths+=(build.zig.zon)
-zig fmt --check "${fmt_paths[@]}"
+mix local.hex --force --if-missing >/dev/null
+mix deps.get --check-locked
+mix format --check-formatted
+mix compile --warnings-as-errors
+[ "$mode" = fast ] && exit 0
 
-if [ "$mode" = fast ]; then
-  zig build check
-  exit 0
-fi
-
-scripts/with-postgres.sh zig build test --summary all
-zig build -Doptimize=ReleaseSafe
+scripts/with-postgres.sh mix test --warnings-as-errors
+MIX_ENV=prod mix release --overwrite --quiet
 shellcheck scripts/*.sh
 typos

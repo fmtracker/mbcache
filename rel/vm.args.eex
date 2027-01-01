@@ -1,0 +1,17 @@
+## Room for 65536 processes and sockets. The tables for the default of a million take 20 MB.
++P 65536
++Q 65536
+
+## Idle threads sleep, and little here needs the dirty ones.
++sbwt none
++sbwtdcpu none
++sbwtdio none
++SDcpu 1:1
++SDio 1
+
+## Every collection is a full one, so that an open connection does not hold on to answers it has
+## sent. It halved the memory under load, at about the same speed.
+-env ERL_FULLSWEEP_AFTER 0
+
+## A crash dump would hold what was asked, and can be as large as the memory.
+-env ERL_CRASH_DUMP_BYTES 0

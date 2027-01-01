@@ -3,7 +3,7 @@
   pkgs,
   ...
 }: {
-  languages.zig.enable = true;
+  languages.elixir.enable = true;
 
   packages = [pkgs.git pkgs.shellcheck pkgs.typos pkgs.postgresql_17];
 

@@ -6,12 +6,13 @@ It asks MusicBrainz for one thing at a time, with at least a second in between, 
 
 ## Run it
 
-mbcache needs PostgreSQL 17 or later and creates its own table. It is tested on 17 and 19. `devenv shell` provides Zig 0.17.1 and the other tools.
+mbcache needs PostgreSQL 17 or later and creates its own table. `devenv shell` provides Elixir 1.18, PostgreSQL 17 and the other tools.
 
 ```sh
 export MBCACHE_DATABASE_URL=postgresql://user@127.0.0.1/mbcache
 export MBCACHE_CONTACT=you@example.org
-zig build run
+mix deps.get
+mix run --no-halt
 curl 'http://127.0.0.1:5883/ws/2/artist/8f6bd1e4-fbe1-4f50-aa9b-94c450ec0f11?inc=genres&fmt=json'
 ```
 
@@ -33,7 +34,7 @@ docker build -t mbcache .
 docker run -d --restart unless-stopped --env-file .env mbcache
 ```
 
-The image holds the program and the certificates for HTTPS. It listens on port 5883 of all its addresses, so do not publish that port to the internet. Put it on a private network with its clients instead.
+It listens on port 5883 of all its addresses, so do not publish that port to the internet. Put it on a private network with its clients instead.
 
 Several copies can share a database. One of them calls MusicBrainz, and the others only serve what is stored.
 
@@ -66,7 +67,7 @@ Leave `FEMME_MB_MIRROR_URL` unset. With the cache as its mirror, femme would cal
 `check` runs the full gate, and `check fast` only checks the format and compiles. To run one test:
 
 ```sh
-scripts/with-postgres.sh zig build test -Dtest-filter="part of a name"
+scripts/with-postgres.sh mix test test/cache_test.exs:17
 ```
 
 ## Data licence
